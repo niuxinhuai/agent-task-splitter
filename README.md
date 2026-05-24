@@ -27,6 +27,7 @@ agent-task-splitter --help
 - Accepts inline requests or task files.
 - Optionally scans repository top-level directories for path hints.
 - Creates disjoint worker prompts for backend, frontend, tests, docs, infra, and security slices.
+- Supports `--mode codex|claude|cursor` and can write task Markdown files with `--out-dir`.
 - Includes ownership, acceptance checks, and coordination guidance.
 
 ### Usage
@@ -34,6 +35,7 @@ agent-task-splitter --help
 ```bash
 agent-task-splitter "Add OAuth login and update docs" --repo .
 agent-task-splitter --file examples/task.md --max-tasks 4
+agent-task-splitter --file examples/task.md --mode claude --out-dir tasks
 agent-task-splitter --file task.md --repo . --json
 ```
 
@@ -69,6 +71,7 @@ agent-task-splitter --help
 - 支持直接输入需求或读取任务文件。
 - 可扫描仓库顶层目录，给出路径提示。
 - 按后端、前端、测试、文档、基础设施和安全拆分 worker prompt。
+- 支持 `--mode codex|claude|cursor`，也可以通过 `--out-dir` 输出多个任务 Markdown 文件。
 - 包含责任范围、验收标准和协作说明。
 
 ### 用法
