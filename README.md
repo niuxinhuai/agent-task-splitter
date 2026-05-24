@@ -22,23 +22,30 @@ npm link
 agent-task-splitter --help
 ```
 
+### Features
+
+- Accepts inline requests or task files.
+- Optionally scans repository top-level directories for path hints.
+- Creates disjoint worker prompts for backend, frontend, tests, docs, infra, and security slices.
+- Includes ownership, acceptance checks, and coordination guidance.
+
 ### Usage
 
-Pass a prompt directly or with --file.
-
 ```bash
-agent-task-splitter "Add OAuth login and update docs"
-agent-task-splitter --file task.md --json
+agent-task-splitter "Add OAuth login and update docs" --repo .
+agent-task-splitter --file examples/task.md --max-tasks 4
+agent-task-splitter --file task.md --repo . --json
 ```
 
-### Status
+### Automation
 
-This is an MVP designed to be useful immediately and easy to extend. It has no runtime dependencies and targets Node.js 18+.
+This tool is meant for planning before delegation, not as a CI gate.
 
 ### Test
 
 ```bash
 npm test
+npm --cache /tmp/npm-cache pack --dry-run .
 ```
 
 ## 中文
@@ -57,21 +64,28 @@ npm link
 agent-task-splitter --help
 ```
 
+### 功能
+
+- 支持直接输入需求或读取任务文件。
+- 可扫描仓库顶层目录，给出路径提示。
+- 按后端、前端、测试、文档、基础设施和安全拆分 worker prompt。
+- 包含责任范围、验收标准和协作说明。
+
 ### 用法
 
-直接传需求，或用 --file 读取需求文件。
-
 ```bash
-agent-task-splitter "Add OAuth login and update docs"
-agent-task-splitter --file task.md --json
+agent-task-splitter "Add OAuth login and update docs" --repo .
+agent-task-splitter --file examples/task.md --max-tasks 4
+agent-task-splitter --file task.md --repo . --json
 ```
 
-### 当前状态
+### 自动化
 
-这是一个可以直接使用的 MVP，重点是小、清晰、容易二次开发。运行时无第三方依赖，要求 Node.js 18+。
+This tool is meant for planning before delegation, not as a CI gate.
 
 ### 测试
 
 ```bash
 npm test
+npm --cache /tmp/npm-cache pack --dry-run .
 ```

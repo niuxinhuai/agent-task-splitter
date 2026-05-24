@@ -1,0 +1,1 @@
+Add OAuth login, update the settings UI, add regression tests, and document setup.
