@@ -1,0 +1,36 @@
+{
+  "name": "agent-task-splitter",
+  "version": "0.1.0",
+  "description": "Split a development request into parallel AI-agent tasks with ownership, inputs, and acceptance checks.",
+  "type": "module",
+  "bin": {
+    "agent-task-splitter": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js"
+  },
+  "keywords": [
+    "cli",
+    "developer-tools",
+    "open-source",
+    "ai-workflow"
+  ],
+  "author": "niuxinhuai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/niuxinhuai/agent-task-splitter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/niuxinhuai/agent-task-splitter/issues"
+  },
+  "homepage": "https://github.com/niuxinhuai/agent-task-splitter#readme",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

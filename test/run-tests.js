@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const cli = path.join(root, 'src', 'cli.js');
+const out = execFileSync(process.execPath, [cli, 'Add API endpoint, React page, tests, and docs'], { encoding: 'utf8' });
+assert.match(out, /Backend/);
+assert.match(out, /Frontend/);
+assert.match(out, /Test/);
+const json = JSON.parse(execFileSync(process.execPath, [cli, 'Update CI config', '--json'], { encoding: 'utf8' }));
+assert.ok(json.tasks.length >= 2);
+console.log('agent-task-splitter tests passed');
